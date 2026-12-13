@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "review_date": "2026-12-13",
-  "source_html_sha256": "7f980ad6282b9e12d8733eed8b53a3a19098a60e1b5d856c1ab9aa305ce6c036",
-  "task_reference_count": 37,
+  "source_html_sha256": "f699b100ba1889349d8b504ece63017c1d3f0038a7bf3c08e81c3c5983288898",
+  "task_reference_count": 42,
   "records": [
     {
       "source_id": "inventory",
@@ -588,6 +588,110 @@
       "verification": "Publication reviewed; section navigation unverified.",
       "limitations": "No live customer evidence, product-specific security certification, or automatic source monitoring.",
       "recheck_trigger": "Monthly, material advisory/standard/vendor changes, or before consequential migration decisions."
+    },
+    {
+      "source_id": "patch-management",
+      "url": "https://csrc.nist.gov/pubs/sp/800/40/r4/final#:~:text=Enterprise%20patch%20management%20is%20the%20process%20of%20identifying",
+      "topic": "NIST: planning and checking security updates",
+      "publication_status": "Final NIST SP 800-40 Rev. 4",
+      "publication_date": "2022-04-06",
+      "last_updated": null,
+      "scope": "Apply to the actual product, version and relevant security use; confirm responsibilities and requirements.",
+      "release_review_date": "2026-12-13",
+      "verification": "Official page and relevant topic reviewed; browser navigation not independently tested.",
+      "limitations": "Not evidence of protection on a customer system; no automatic source monitoring.",
+      "recheck_trigger": "Monthly, on material advisory or vendor changes, or before consequential decisions."
+    },
+    {
+      "source_id": "microsoft-advisories",
+      "url": "https://msrc.microsoft.com/update-guide/",
+      "topic": "Microsoft: Security Update Guide",
+      "publication_status": "Official vendor advisory portal",
+      "publication_date": null,
+      "last_updated": null,
+      "scope": "Apply to the actual product, version and relevant security use; confirm responsibilities and requirements.",
+      "release_review_date": "2026-12-13",
+      "verification": "Official portal retrieved; JavaScript required for advisory filtering. Not a live version-specific assessment.",
+      "limitations": "Not evidence of protection on a customer system; no automatic source monitoring.",
+      "recheck_trigger": "Monthly, on material advisory or vendor changes, or before consequential decisions."
+    },
+    {
+      "source_id": "aws-responsibility",
+      "url": "https://aws.amazon.com/compliance/shared-responsibility-model/#:~:text=Understanding%20the%20AWS%20Shared%20Responsibility%20Model",
+      "topic": "AWS: what your team and AWS each manage",
+      "publication_status": "Official technical guidance",
+      "publication_date": null,
+      "last_updated": null,
+      "scope": "Apply to the actual product, version and relevant security use; confirm responsibilities and requirements.",
+      "release_review_date": "2026-12-13",
+      "verification": "Official page and relevant topic reviewed; browser navigation not independently tested.",
+      "limitations": "Not evidence of protection on a customer system; no automatic source monitoring.",
+      "recheck_trigger": "Monthly, on material advisory or vendor changes, or before consequential decisions."
+    },
+    {
+      "source_id": "azure-responsibility",
+      "url": "https://learn.microsoft.com/en-us/azure/security/fundamentals/shared-responsibility#:~:text=Responsibility%20matrix",
+      "topic": "Azure: which security responsibilities belong to you",
+      "publication_status": "Official technical guidance",
+      "publication_date": null,
+      "last_updated": null,
+      "scope": "Apply to the actual product, version and relevant security use; confirm responsibilities and requirements.",
+      "release_review_date": "2026-12-13",
+      "verification": "Official page and relevant topic reviewed; browser navigation not independently tested.",
+      "limitations": "Not evidence of protection on a customer system; no automatic source monitoring.",
+      "recheck_trigger": "Monthly, on material advisory or vendor changes, or before consequential decisions."
+    },
+    {
+      "source_id": "gcp-responsibility",
+      "url": "https://docs.cloud.google.com/architecture/framework/security/shared-responsibility-shared-fate#:~:text=Defined%20by%20workloads",
+      "topic": "Google Cloud: security responsibilities by service",
+      "publication_status": "Official technical guidance",
+      "publication_date": null,
+      "last_updated": null,
+      "scope": "Apply to the actual product, version and relevant security use; confirm responsibilities and requirements.",
+      "release_review_date": "2026-12-13",
+      "verification": "Official page and relevant topic reviewed; browser navigation not independently tested.",
+      "limitations": "Not evidence of protection on a customer system; no automatic source monitoring.",
+      "recheck_trigger": "Monthly, on material advisory or vendor changes, or before consequential decisions."
+    },
+    {
+      "source_id": "nist-december-3-statement",
+      "url": "https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security",
+      "topic": "NIST: current standards and accelerated migration",
+      "publication_status": "Official NIST statement",
+      "publication_date": "2026-12-03",
+      "last_updated": null,
+      "scope": "Apply to the actual product, version and relevant security use; confirm responsibilities and requirements.",
+      "release_review_date": "2026-12-13",
+      "verification": "Statement retrieved and reviewed; revised deprecation schedule announced, not yet specified in this statement.",
+      "limitations": "Not evidence of protection on a customer system; no automatic source monitoring.",
+      "recheck_trigger": "Monthly, on material advisory or vendor changes, or before consequential decisions."
+    },
+    {
+      "source_id": "nsa-december-2-statement",
+      "url": "https://www.nsa.gov/Press-Room/News-Highlights/Article/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/",
+      "topic": "NSA: immediate transition advice for National Security Systems",
+      "publication_status": "Government advisory",
+      "publication_date": "2026-12-02",
+      "last_updated": null,
+      "scope": "Apply to the actual product, version and relevant security use; confirm responsibilities and requirements.",
+      "release_review_date": "2026-12-13",
+      "verification": "Inherited reviewed advisory; NSS scope retained.",
+      "limitations": "Not evidence of protection on a customer system; no automatic source monitoring.",
+      "recheck_trigger": "Monthly, on material advisory or vendor changes, or before consequential decisions."
+    },
+    {
+      "source_id": "csa-december-4-statement",
+      "url": "https://www.csa.gov.sg/alerts-and-advisories/advisories/ad-2026-020/",
+      "topic": "CSA: current PQC research findings and migration advice",
+      "publication_status": "Government advisory",
+      "publication_date": "2026-12-04",
+      "last_updated": null,
+      "scope": "Apply to the actual product, version and relevant security use; confirm responsibilities and requirements.",
+      "release_review_date": "2026-12-13",
+      "verification": "Advisory retrieved and reviewed; distinguish applicable national requirements from general advice.",
+      "limitations": "Not evidence of protection on a customer system; no automatic source monitoring.",
+      "recheck_trigger": "Monthly, on material advisory or vendor changes, or before consequential decisions."
     }
   ]
 }
