@@ -1,27 +1,35 @@
 # Metaxy Readiness Center
 
-**Guided working session — expanded edition**
+**Guided workspace - assurance edition**
 
 Free, browser-local post-quantum preparation and transition planning from KSO Cybersecurity.
 
-Use the tool: https://runndownn.github.io/metaxy-readiness-center/
+Open: https://runndownn.github.io/metaxy-readiness-center/
 
-## How to use it
+## Working session
 
-Choose the technologies your company uses, leave unknown answers open, and work through the checklist with your team. Try a random fictional company to explore different industries, organization sizes, product groups, deployments and preparation states; successive examples use different industries. All fictional answers are clearly labeled and must not be treated as company evidence. Start fresh before entering actual answers.
+Choose technologies and what your organization knows. Work through the checklist, use each task's conversation starter and single contextual source, record the basis for your answers, and return to unresolved work. Try randomized fictional examples or start fresh. Save and reopen a session file explicitly. Older guided.1, guided.2 and guided.3 files retain their answers while newly required work remains open.
 
-Each task includes a short conversation starter, what to do, when to record completion, optional additional explanation, and one contextual source that opens in a new tab. Return to the checklist to record what you learned. The expanded catalog covers 17 technology categories, including domains/DNS, documents/signing, and partner file transfers. Products identified in internal records but absent from the catalog have a separate selection; unrecognized products remain unknown. Tasks cover security uses, dependencies, supplier responsibilities, update/replacement/retirement paths, approved exceptions, recovery, applicable requirements and meeting follow-up. A documented decision does not establish deployment or security.
+The 17-category catalog and 37 guide types cover inventory, security methods, dependencies, confidentiality and signature lifetimes, lead times, support, hardware, capacity, interim protections, qualification, recovery, rollout, ongoing review, procurement, training and response planning. A product selection or supplier announcement never proves protection. Potential overlapping product scopes need a documented review; exact duplicate groups remain unresolved.
 
-The preliminary self-reported preparation score is 40% company preparation and 60% equally weighted selected-system milestone progress. Unknown answers receive conservative credit; identity and risk context constrain progress. Review marks and supplemental checklist decisions do not award points. Answer coverage, checklist completion, reported readiness and independently verified security remain distinct. This is not a technical security test, certification, vulnerability scanner, or deployment tool.
+## What the results mean
 
-Save a session file explicitly to resume later. Guided.1 and guided.2 files migrate to guided.3 without discarding prior answers. Session files may contain sensitive business information, are not encrypted by this tool, and must be kept in approved storage. Do not enter names, hostnames, credentials, secret keys or confidential documents. No automatic uploads, analytics, AI calls or persistent browser storage are used. The page loads its two same-origin branding assets. GitHub may process normal web request metadata.
+The original 40/60 self-reported planning score remains available. Checklist-supported preparation applies the same weighting but credits reported milestones only when their prerequisite records are confirmed. The dashboard separates answer coverage, organizational preparation, planning milestones, reported checked outcomes, and independent verification. All recorded evidence categories are self-reported; actual evidence is not collected or validated. These measures are KSO planning heuristics, not a NIST scoring standard, measured cryptographic risk, a compliance certification, or a security guarantee. Temporary exceptions and waiting for support do not qualify as completed migration outcomes. Approved no-change and retirement paths have their own checked outcomes, not proof of PQC deployment.
 
-## Design and maintenance
+This is an educational planning tool, not a vulnerability scanner, a live inventory, or a deployment tool. It covers up to 40 technology groups per session. Larger organizations can divide work by business unit and reconcile their records internally; automated enterprise consolidation is not provided.
 
-Public Pages source: `gh-pages:/docs/index.html`. The fixed quantum background and original KSO logo are stored in `docs/assets/`. Frosted outer panels, luminous edges, opaque reading surfaces and dropdowns preserve readability. Narrow screens use a less expensive glass-effect fallback. The artifact uses hash-bound CSP, same-origin images, no external runtime dependencies and `connect-src 'none'`. `docs/.nojekyll` is retained. Previous releases are preserved in Git history.
+## Privacy and security
 
-Run `node --test scripts/verify.mjs scripts/verify-workspace.mjs` using a maintained Node.js runtime. See VALIDATION.md for exact executed checks and limitations.
+No account, analytics, hosted AI, automatic assessment upload, persistent browser storage or infrastructure access. Two same-origin branding images are loaded. GitHub processes normal web requests. Session JSON can contain sensitive business posture information and is not encrypted by this tool; store it in approved protected storage. Do not enter secrets, names, hostnames or confidential documents. Use authorized administrative teams for real changes, tests, recovery and evidence collection.
 
-Guidance draws on NIST, ASD/CISA/NSA and relevant official vendor documentation. One-click destinations target the relevant topic using a text fragment; unsupported browsers may open the document without scrolling. A product name, supplier statement or external guide does not verify actual deployment. Apply requirements relevant to the organization, sector and jurisdiction. Review links, headings and guidance at least monthly and when material changes occur. Do not silently change scoring or saved-session contracts. Rehash exact script/style bytes and rerun checks before release.
+## Current guidance and maintenance
+
+The dated advisory panel distinguishes the December 2, 2026 NSA guidance for National Security Systems from the December 4 CSA assessment of recent research. Do not extend NSS obligations to every organization or infer a practical cryptographic break from theoretical work. Use current NIST standards, errata, protocol specifications, vendor support information and applicable requirements for your actual environment. Continue ordinary cybersecurity maintenance during PQC planning.
+
+See [guidance-sources.json](guidance-sources.json) for the source register and verification boundaries. Recheck sources at least monthly, on advisory changes, and before a significant recommendation changes. Verify section destinations, publication status, applicability, supported versions, and errata. Review advice and scoring changes independently; do not silently change saved-session contracts. There is no live advisory feed or automatic determination of current CVEs. Current product advisories must be checked using the actual product/version.
+
+## Validation and release
+
+Public source: `gh-pages:/docs/index.html`. The page keeps the original KSO branding and fixed background, same-origin assets, hash-bound CSP, and no external runtime dependencies. `docs/.nojekyll` is retained. Run `node --test scripts/verify.mjs scripts/verify-workspace.mjs` with a maintained Node.js runtime. See [VALIDATION.md](VALIDATION.md) for the executed tests and limits. A release must be matched to exact source hashes and separately checked at the hosted origin. Keep the previous release available for rollback.
 
 Copyright KSO Cybersecurity LLC. No open-source license is granted by this preview. See applicable GitHub terms for repository access.
