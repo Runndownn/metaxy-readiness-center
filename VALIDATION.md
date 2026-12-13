@@ -14,3 +14,11 @@ Parent Pages source: `3e73296ebbc50ccc2611f395b15a8b8080fbaff0`. Candidate HTML 
 Preserved visual identity, original raw rubric, source history, session data and local privacy boundary. Added checklist-supported credit rather than treating reported milestones as evidence; distinguish migration, retirement, no-change, and exceptions. This deliberately changes some old displayed scores and reopens newly required tasks. Only a reported evidence category is collected, not the underlying technical evidence. Numerical weights and urgency labels remain KSO-defined planning heuristics. No universal deadlines or product-level protection are inferred. No customer systems were tested. No proprietary backend, customer data, secrets, AI service or live cryptographic operations were added.
 
 Direct-source mapping is not exhaustive for all vendor versions. Enterprise aggregation, actual-origin response headers and accessibility conformance, currentness automation, and independent cryptographic verification remain outside this validation. The GitHub Pages deployment and actual origin are separate release gates. Roll back by reverting the scoped assurance commit if a release regression is found; do not force-push or discard session files.
+
+## Plain-language copy review - 2026-12-13
+
+Parent: `ec680ac3840024aa8f7dcd9d6016c8df328a4c5f`. Candidate HTML SHA-256: `191e7bcbe4596a0aafa6454f6c75171497d546b694943741c44e720d1c4aee01`; Git blob: `cbff2027e269d909e07fe400aaeda5ec9f5f6585`.
+
+Only the results explanation, the repeated resource help heading/instructions, and the corresponding script CSP hash changed in the page. The original scoring, task guidance, links and target/rel attributes, saved-session format, privacy controls, visual theme and source register remain intact. Development metadata remains in repository documentation rather than the results card.
+
+All 49 Node regression tests passed. The Chromium fixture passed 42 checks, including two new assertions for concise results copy and a single linked resource with no redundant paragraph. The actual rendered results and resource panels were visually inspected. Local HTTP navigation was blocked; browser checks used the established offline DOM fixture with the original image bytes. Live deployment remains deliberately pending operator review.
