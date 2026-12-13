@@ -52,3 +52,37 @@ test('exact duplicates remain unscored even after an overlap review',()=>{const 
 test('guided.3 imports retain raw answers and conservatively reopen unsupported stages',()=>{const p=one();p.guidance_version='2026-12-13.guided.3';const q=parseProject(JSON.stringify(p));assert.equal(score(q),100);assert.equal(projectResult(q).score,20);assert.equal(q.assessment.systems[0].progress,'6');assert.equal(q.guidance_version,GUIDANCE_VERSION);});
 test('signature and lead-time selections are schema-bounded and restore exactly',()=>{const p=one();recordChoice(p,'g1:signlife','none');rec(p,'g1:signlife');const q=parseProject(serializeProject(p));assert.equal(q.work['g1:signlife'].choice,'none');assert.throws(()=>recordChoice(q,'g1:signlife','<script>'));assert.throws(()=>recordChoice(q,'g1:vendor','none'));assert.throws(()=>updateWork(q,'g1:vendor',{choice:'none'}));});
 test('reopening qualification drops its test and dependent records; re-raising raw claim is insufficient',()=>{const p=full(one());setMilestone(p,task(p,'g1:stage4'),false);assert.equal(p.work['g1:recoverytest'],undefined);assert.equal(p.work['g1:rolloutcheck'],undefined);set(p,'g1:progress','6');assert.equal(projectResult(p).stages[0],3);});
+
+// Execute the exact shared task renderer with a minimal DOM adapter. This is
+// an exhaustive render-contract test, not a substitute for browser testing.
+test('every rendered task retains its direct reference and useful guidance without unrelated link instructions',()=>{
+ class FixtureNode {
+  constructor(tag,text=''){this.tag=tag;this.text=text;this.attrs={};this.children=[];}
+  setAttribute(k,v){this.attrs[k]=v;}
+  append(...nodes){this.children.push(...nodes);}
+  addEventListener(){}
+  get textContent(){return this.text+this.children.map(c=>c.textContent).join('');}
+ }
+ ctx.Node=FixtureNode;
+ ctx.document={querySelectorAll:()=>[],createElement:tag=>new FixtureNode(tag),createTextNode:text=>new FixtureNode('#text',text)};
+ const start=script.indexOf(' function renderTask(t){'),end=script.indexOf(' function renderWorkspace()',start);
+ assert.ok(start>=0&&end>start);
+ const render=vm.runInContext(`(project,t)=>{const chooseNext=()=>undefined;const actionButton=(text,fn,attrs={},cls='pqr-button pqr-secondary')=>{const b=button(text,cls,attrs);b.addEventListener('click',fn);return b;};${script.slice(start,end)};return renderTask(t);}`,ctx);
+ const find=(node,predicate)=>[...(predicate(node)?[node]:[]),...node.children.flatMap(c=>find(c,predicate))];
+ const seen=new Set();let n=0;
+ const visit=p=>{for(const t of tasksFor(p)){
+  const group=t.index===undefined?undefined:p.assessment.systems[t.index],resource=taskResource(t,group),tree=render(p,t);
+  const panels=find(tree,x=>(x.attrs.class??'').split(' ').includes('pqr-references'));assert.equal(panels.length,1,t.id);
+  const anchors=find(panels[0],x=>x.tag==='a'),paras=find(panels[0],x=>x.tag==='p');assert.equal(anchors.length,1,t.id);assert.equal(paras.length,1,t.id);
+  assert.equal(anchors[0].attrs.href,resource[0]);assert.equal(anchors[0].textContent,resource[1]+' (opens in a new tab)');assert.equal(anchors[0].attrs.target,'_blank');assert.equal(anchors[0].attrs.rel,'noopener noreferrer');
+  assert.equal(paras[0].textContent,'Read the relevant section, then return here to record what you learned. Ask IT before making changes.');
+  assert.doesNotMatch(tree.textContent,/\b(?:follow other links|other links|additional links)\b/i,t.id);
+  seen.add(t.kind==='milestone'?'stage'+t.n:t.key);n++;
+ }};
+ visit(newProject());
+ for(const f of FAMILIES){const p=newProject();set(p,'g1:family',f.id);for(const [product] of f.products){set(p,'g1:product',product);visit(p);}}
+ const overlap=sampleProject();overlap.assessment.systems[1]={...overlap.assessment.systems[0],product:'exchange-online'};assert.ok(possibleOverlaps(overlap).length);visit(overlap);
+ visit(full(one()));
+ assert.deepEqual([...seen].sort(),Object.keys(PLAIN_GUIDES).sort());
+ console.log('RENDERED_REFERENCE_COMBINATIONS='+n+' GUIDE_TYPES='+seen.size+' TECHNOLOGY_CATEGORIES='+FAMILIES.length);
+});
