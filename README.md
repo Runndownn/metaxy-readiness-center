@@ -1,27 +1,23 @@
 # Metaxy Readiness Center
 
-A free educational, browser-local post-quantum readiness assessment from KSO Cybersecurity. This public preview helps people identify technology groups, understand the questions to ask, and plan their next steps. It is not a vulnerability scanner, a certification, a verified enterprise inventory or a live migration service.
+**Guided working session — plain-language edition**
 
-## Use the tool
+Free, browser-local post-quantum preparation and transition planning from KSO Cybersecurity.
 
-GitHub Pages target: https://runndownn.github.io/metaxy-readiness-center/
+Use the tool: https://runndownn.github.io/metaxy-readiness-center/
 
-- Choose an industry and organization size, then combine the technology and deployment groups you use. Select Not sure whenever information is missing.
-- Answer planning, confidentiality-lifetime, criticality and connectivity questions. Inspect the score, answer coverage, reported milestone, system-specific questions and prioritized action list. A fictional example is available; clear it before assessing your own organization.
-- Everything is calculated in page memory. No account, infrastructure access, hosted AI, automatic upload, analytics code or persistent browser storage is used. GitHub hosts the page; ordinary hosting request metadata is distinct from assessment answers. Links to official guidance open external sites. Do not enter sensitive information or credentials.
+## How to use it
 
-## How results work
+Choose the technology your company uses, leave unknown answers open, and work through the checklist with your team. Each task includes a short conversation starter, what to do, when to record completion, optional additional explanation, and one direct source relevant to that task. The source opens in a new tab so your working session remains open. Return to your checklist to record what you learned. Completed answers stay selected. You can record discussions and mark items waiting for IT, a supplier or approval.
 
-The KSO-defined preliminary rubric `0.1.1-public-preview` uses 40% organizational preparation and 60% equally weighted system-group planning progress. Unknown values receive zero conservative credit; missing identity or risk context limits credit. Duplicate groups withhold the score. Answer coverage is not measured inventory coverage. An optimistic possible planning score resolves missing information and unknown progress; it is not a confidence interval or risk forecast. Even a reported 100/100 does not verify protection. Technology selections never certify vendor capabilities. Verified readiness stays unassessed.
+The tool uses a preliminary, self-reported Metaxy preparation score (40% company preparation, 60% selected-system progress). The scoring engine is unchanged. Review marks do not increase the score. Answer coverage, checklist completion, and verified security remain separate. This is not a technical security test, certification, vulnerability scanner, or deployment tool.
 
-The page includes primary NIST source links reviewed on 2026-12-13: final IR 8547, the NCCoE migration project, the PQC standards program, FIPS 203/204/205, SP 800-227 and updated CSWP 39upd1. These inform the guidance, not the numerical weighting. Confirm current product/version-specific capabilities and your own applicable requirements before selecting a migration path.
+Save a session file explicitly to resume later. Previous guided.1 session files are accepted by guided.2 without discarding answers. Session files may contain sensitive business information, are not encrypted by this tool, and must be kept in approved storage. Do not enter names, hostnames, credentials, secret keys or confidential documents. There are no automatic uploads, analytics, AI calls or persistent browser storage in this preview.
 
-## Validate and maintain
+## Maintenance and tests
 
-`docs/index.html` is the self-contained public release artifact (no runtime dependencies or package installation). It contains the public-safe catalog, deterministic evaluator and user interface, with exact SHA-256 hashes for its inline script and style in a restrictive meta Content Security Policy. `docs/.nojekyll` allows static hosting. This repository distributes the public preview; it is not the authority for private Metaxy cryptographic services or future production assessment contracts.
+Public Pages source: `gh-pages:/docs/index.html`. The self-contained artifact uses hash-bound CSP and no runtime dependencies. `docs/.nojekyll` is retained. The old public calculator and previous documentation are preserved in Git history. Run `node --test scripts/verify.mjs scripts/verify-workspace.mjs` using a maintained Node.js runtime. The original evaluator suite is retained; the new suite covers the guided workspace and direct-source mappings. See VALIDATION.md for executed tests and remaining limits.
 
-Run `node --test scripts/verify.mjs` using a maintained Node.js runtime. The tests check hash parity, strict input validation, independent score examples, conservative unknown handling, duplicates, all 14 categories, source allowlists and the non-verification boundary. Before publishing a changed artifact, review the current official sources and errata, reconcile the versioned public-safe rubric with its maintained owner, rehash the exact script/style, rerun the tests, test browser interactions and confirm the actual hosted origin. Conduct a scheduled internal source review at least monthly and on material standard or vendor changes; never silently claim support or certification from announcements. Record changes and review dates before release. No automatic content changes or deployment from unreviewed external content.
+Guidance is based on official NIST, ASD/CISA/NSA and relevant vendor documentation. One-click destinations point to the relevant topic using a text fragment; browsers that do not support text fragments still open the specific resource. No product name, supplier statement, or external guide verifies a company's deployment. Apply the rules relevant to the organization, sector and jurisdiction. Review links and guidance at least monthly and whenever standards or vendor documentation materially change; verify the intended section, not just the HTTP status. Do not silently update scoring or saved-session contracts. Rehash exact script/style bytes and rerun checks before release.
 
-The current version is a public educational preview. It does not perform live infrastructure discovery, host AI, accept secrets, perform cryptographic operations or change production systems. No blanket quantum-readiness, compliance or security guarantee is made.
-
-Copyright KSO Cybersecurity LLC. No open-source license is granted by this preview. See the applicable GitHub terms for repository access.
+Copyright KSO Cybersecurity LLC. No open-source license is granted by this preview. See applicable GitHub terms for repository access.

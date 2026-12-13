@@ -1,12 +1,9 @@
-# Public preview validation
+# Guided plain-language revision — 2026-12-13
 
-Artifact: `docs/index.html`
-SHA-256: `4df3f2f4461f720c7d96e889cd2a2a5093c01f1e4fb1bc1aac91d8bf4532717f`
-Review date: 2026-12-13
+Public source parent: `9d3f04ff4fbdac4781baa1b9a86fe3b61bec98d6`. Previous guided review artifact SHA-256: `91ace035fcec0d9c76a421071d80279aba264b5cdb86f8317d2fdcdfea40fc80`. Current source SHA-256: `7de391454627543f0a3ac9d094e06984d946fc2a4e89daa8ae4c6f46f8a8616f`; Git blob `28e15543baccbc7dd4122b0cd0b19f0c227751bb`.
 
-- Node 22.16.0: `node --test scripts/verify.mjs` — 17 passed, 0 failed.
-- Installed Chromium, offline DOM fixture: 29 checks passed, including the exact hash CSP, synthetic example, mixed environments, duplicate resolution, missing custom-product identity, result focus, accessible control names, widths 320/390/768/1024/1440, reset, absence of automatic egress/storage, and an observed CSP-blocked negative-control request.
-- Source references checked against the named official NIST pages. Numerical scoring is a KSO-defined preliminary rubric, not an externally calibrated risk score.
-- GitHub Pages origin, production response headers, full accessibility conformance and multi-channel parity remain unverified at this checkpoint. A meta CSP is not a substitute for response-header policies; no frame-ancestors header is asserted. No customer infrastructure or live cryptographic assurance was tested.
-
-Public preview only. Repeat hosted-origin and accessibility validation before broad promotion.
+- Reconciled prior guided review with public calculator. Replaced all 18 guide types and 14 family explanations with plain-language content. Removed generic resource lists; each task has one contextual HTTPS destination with a named-section text fragment and new-tab/noopener/noreferrer attributes. Official source topics reviewed. Product-specific guidance is limited to verified matching topics, not a complete vendor matrix.
+- Node 22.16.0: `node --test scripts/verify-workspace.mjs` — 9 groups passed, 0 failed; more than 1,000 category/product/task combinations exercised. Original evaluator code retained; earlier 17-group evaluator suite is retained but was not independently rerun during this checkpoint.
+- Chromium offline DOM fixture: 17 checks passed, including exact hash CSP, live score and answer changes, one direct resource, new-tab attributes, previous-session import, preserved discussion state, four widths, no automatic network calls and no uncaught page errors.
+- Public-origin deployment/HTTP headers, actual browser navigation to external headings (including browser text-fragment support), full accessibility conformance and complete vendor-specific coverage remain unverified. Links were selected based on the official pages and their observed section text. The source is not a claim of technical assurance or legal requirements.
+- No secrets, private Metaxy implementation, hosted AI or customer data included. Session files are local and unencrypted.
