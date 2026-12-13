@@ -1,6 +1,6 @@
 # Metaxy Readiness Center
 
-**Guided working session — plain-language edition**
+**Guided working session — expanded edition**
 
 Free, browser-local post-quantum preparation and transition planning from KSO Cybersecurity.
 
@@ -8,16 +8,20 @@ Use the tool: https://runndownn.github.io/metaxy-readiness-center/
 
 ## How to use it
 
-Choose the technology your company uses, leave unknown answers open, and work through the checklist with your team. Each task includes a short conversation starter, what to do, when to record completion, optional additional explanation, and one direct source relevant to that task. The source opens in a new tab so your working session remains open. Return to your checklist to record what you learned. Completed answers stay selected. You can record discussions and mark items waiting for IT, a supplier or approval.
+Choose the technologies your company uses, leave unknown answers open, and work through the checklist with your team. Try a random fictional company to explore different industries, organization sizes, product groups, deployments and preparation states; successive examples use different industries. All fictional answers are clearly labeled and must not be treated as company evidence. Start fresh before entering actual answers.
 
-The tool uses a preliminary, self-reported Metaxy preparation score (40% company preparation, 60% selected-system progress). The scoring engine is unchanged. Review marks do not increase the score. Answer coverage, checklist completion, and verified security remain separate. This is not a technical security test, certification, vulnerability scanner, or deployment tool.
+Each task includes a short conversation starter, what to do, when to record completion, optional additional explanation, and one contextual source that opens in a new tab. Return to the checklist to record what you learned. The expanded catalog covers 17 technology categories, including domains/DNS, documents/signing, and partner file transfers. Products identified in internal records but absent from the catalog have a separate selection; unrecognized products remain unknown. Tasks cover security uses, dependencies, supplier responsibilities, update/replacement/retirement paths, approved exceptions, recovery, applicable requirements and meeting follow-up. A documented decision does not establish deployment or security.
 
-Save a session file explicitly to resume later. Previous guided.1 session files are accepted by guided.2 without discarding answers. Session files may contain sensitive business information, are not encrypted by this tool, and must be kept in approved storage. Do not enter names, hostnames, credentials, secret keys or confidential documents. There are no automatic uploads, analytics, AI calls or persistent browser storage in this preview.
+The preliminary self-reported preparation score is 40% company preparation and 60% equally weighted selected-system milestone progress. Unknown answers receive conservative credit; identity and risk context constrain progress. Review marks and supplemental checklist decisions do not award points. Answer coverage, checklist completion, reported readiness and independently verified security remain distinct. This is not a technical security test, certification, vulnerability scanner, or deployment tool.
 
-## Maintenance and tests
+Save a session file explicitly to resume later. Guided.1 and guided.2 files migrate to guided.3 without discarding prior answers. Session files may contain sensitive business information, are not encrypted by this tool, and must be kept in approved storage. Do not enter names, hostnames, credentials, secret keys or confidential documents. No automatic uploads, analytics, AI calls or persistent browser storage are used. The page loads its two same-origin branding assets. GitHub may process normal web request metadata.
 
-Public Pages source: `gh-pages:/docs/index.html`. The self-contained artifact uses hash-bound CSP and no runtime dependencies. `docs/.nojekyll` is retained. The old public calculator and previous documentation are preserved in Git history. Run `node --test scripts/verify.mjs scripts/verify-workspace.mjs` using a maintained Node.js runtime. The original evaluator suite is retained; the new suite covers the guided workspace and direct-source mappings. See VALIDATION.md for executed tests and remaining limits.
+## Design and maintenance
 
-Guidance is based on official NIST, ASD/CISA/NSA and relevant vendor documentation. One-click destinations point to the relevant topic using a text fragment; browsers that do not support text fragments still open the specific resource. No product name, supplier statement, or external guide verifies a company's deployment. Apply the rules relevant to the organization, sector and jurisdiction. Review links and guidance at least monthly and whenever standards or vendor documentation materially change; verify the intended section, not just the HTTP status. Do not silently update scoring or saved-session contracts. Rehash exact script/style bytes and rerun checks before release.
+Public Pages source: `gh-pages:/docs/index.html`. The fixed quantum background and original KSO logo are stored in `docs/assets/`. Frosted outer panels, luminous edges, opaque reading surfaces and dropdowns preserve readability. Narrow screens use a less expensive glass-effect fallback. The artifact uses hash-bound CSP, same-origin images, no external runtime dependencies and `connect-src 'none'`. `docs/.nojekyll` is retained. Previous releases are preserved in Git history.
+
+Run `node --test scripts/verify.mjs scripts/verify-workspace.mjs` using a maintained Node.js runtime. See VALIDATION.md for exact executed checks and limitations.
+
+Guidance draws on NIST, ASD/CISA/NSA and relevant official vendor documentation. One-click destinations target the relevant topic using a text fragment; unsupported browsers may open the document without scrolling. A product name, supplier statement or external guide does not verify actual deployment. Apply requirements relevant to the organization, sector and jurisdiction. Review links, headings and guidance at least monthly and when material changes occur. Do not silently change scoring or saved-session contracts. Rehash exact script/style bytes and rerun checks before release.
 
 Copyright KSO Cybersecurity LLC. No open-source license is granted by this preview. See applicable GitHub terms for repository access.
